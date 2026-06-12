@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HiMPS V5.1 – Survey Instrument Edition with Leadership Login</title>
+<style>
+:root{--bg:#f4f6f8;--panel:#fff;--ink:#1f2937;--muted:#6b7280;--brand:#0f766e;--brand2:#134e4a;--line:#e5e7eb;--warn:#f59e0b;--bad:#dc2626;--good:#16a34a;--blue:#2563eb}*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}header{background:linear-gradient(135deg,var(--brand2),var(--brand));color:white;padding:22px 28px}header h1{margin:0;font-size:25px}header p{margin:6px 0 0;color:#d1fae5}.wrap{display:flex;min-height:calc(100vh - 92px)}nav{width:285px;background:#111827;color:#e5e7eb;padding:18px;position:sticky;top:0;height:calc(100vh - 92px);overflow:auto}nav button{display:block;width:100%;background:transparent;color:#e5e7eb;border:1px solid #374151;text-align:left;margin:7px 0;padding:10px;border-radius:8px;cursor:pointer}nav button.active,nav button:hover{background:var(--brand);border-color:var(--brand)}main{flex:1;padding:24px;overflow:auto}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.kpi{border-left:5px solid var(--brand);padding:14px;background:#f9fafb;border-radius:10px}.kpi b{font-size:24px}h2{margin:0 0 12px}h3{margin:0 0 10px}.small{font-size:13px;color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:#f3f4f6}.pill{display:inline-block;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:bold}.good{background:#dcfce7;color:#166534}.watch{background:#fef3c7;color:#92400e}.bad{background:#fee2e2;color:#991b1b}.btn{border:0;border-radius:8px;padding:10px 12px;margin:4px;cursor:pointer;background:var(--brand);color:white;font-weight:bold}.btn.secondary{background:#374151}.btn.blue{background:var(--blue)}.btn.warn{background:var(--warn);color:#111827}select,input,textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;margin:6px 0 12px;background:white}textarea{min-height:92px}.hidden{display:none}.item{padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}.item code{background:#f3f4f6;padding:2px 5px;border-radius:4px}.note{background:#ecfeff;border-left:5px solid #0891b2;padding:12px;border-radius:10px}.dangerNote{background:#fff1f2;border-left:5px solid var(--bad);padding:12px;border-radius:10px}.rule{background:#f9fafb;border-left:5px solid var(--blue);padding:12px;border-radius:10px;margin:8px 0}.footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}.loginScreen{min-height:calc(100vh - 92px);display:flex;align-items:center;justify-content:center;padding:28px;background:linear-gradient(135deg,#ecfeff,#f9fafb)}.loginBox{width:min(980px,100%);background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 45px rgba(15,23,42,.12);overflow:hidden}.loginTop{background:#111827;color:white;padding:24px 28px}.loginTop h2{margin:0}.loginBody{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;padding:24px}.loginRole{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;background:#f9fafb}.userbar{background:#ecfeff;border:1px solid #a5f3fc;border-radius:12px;padding:10px 12px;margin-bottom:14px;display:flex;justify-content:space-between;gap:12px;align-items:center}.restricted{opacity:.55;cursor:not-allowed!important}.loginError{color:var(--bad);font-weight:bold;font-size:13px;margin-top:8px}@media(max-width:900px){.wrap{display:block}nav{width:100%;height:auto;position:relative}.grid,.grid2,.grid3{grid-template-columns:1fr}main{padding:14px}}</style>
+</head>
+<body>
+<header>
+<h1>HiMPS V5.1 – Survey Instrument Edition with Leadership Login</h1>
+<p>Whole-of-Government Public Sector Workforce Intelligence Platform | Survey Item Bank, Ministry Templates, WIRE Mapping, Import/Export</p>
+</header>
+<section id="loginScreen" class="loginScreen">
+  <div class="loginBox">
+    <div class="loginTop">
+      <h2>Leadership Login</h2>
+      <p>HiMPS V5.1 access is role-based for senior government leadership, technical officers, and institutional administrators.</p>
+    </div>
+    <div class="loginBody">
+      <div>
+        <h3>Sign in to the platform</h3>
+        <label>Leadership role</label>
+        <select id="loginRole">
+          <option>Cabinet / PSC</option>
+          <option>Minister</option>
+          <option>Permanent Secretary</option>
+          <option>HR Director</option>
+          <option>Planning Director</option>
+          <option>Data Officer</option>
+          <option>Technical Review Team</option>
+        </select>
+        <label>Username</label>
+        <input id="loginUser" value="demo" placeholder="Enter username" />
+        <label>Password</label>
+        <input id="loginPass" type="password" value="himps" placeholder="Enter password" />
+        <button class="btn" onclick="login()">Enter HiMPS V5.1</button>
+        <button class="btn secondary" onclick="quickLogin('Technical Review Team')">Technical Review Demo</button>
+        <div id="loginError" class="loginError"></div>
+      </div>
+      <div>
+        <h3>Demo access guide</h3>
+        <div class="note"><b>Prototype credentials:</b><br>Username: <code>demo</code><br>Password: <code>himps</code></div>
+        <div class="loginRole"><b>Cabinet / PSC:</b> national dashboard, ministry comparison, reports and governance.</div>
+        <div class="loginRole"><b>Minister / Permanent Secretary:</b> executive dashboard, ministry diagnostics, WIRE outputs and reports.</div>
+        <div class="loginRole"><b>HR / Planning / Data Officers:</b> survey instruments, import/export, validation, reports and administration according to role.</div>
+        <p class="small">This is a demonstration login layer. Production deployment requires secure authentication, encrypted sessions, server-side audit logs, and institutional user management.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="platform" class="wrap hidden"><nav id="nav"></nav><main id="app"></main></div>
+<script>
+const scaleText = '5-point Likert scale: 1 = Strongly Disagree, 2 = Disagree, 3 = Neutral, 4 = Agree, 5 = Strongly Agree';
+const coreItems = [
+ {c:'Recognition',code:'REC1',item:'Good performance is recognized fairly in my institution.'},
+ {c:'Recognition',code:'REC2',item:'Staff who contribute meaningfully receive visible acknowledgement.'},
+ {c:'Recognition',code:'REC3',item:'Recognition in this institution is based on merit rather than personal connections.'},
+ {c:'Trust',code:'TRU1',item:'I trust the fairness of decisions made by institutional leadership.'},
+ {c:'Trust',code:'TRU2',item:'Staff can rely on management to act transparently.'},
+ {c:'Trust',code:'TRU3',item:'Promises made to staff are usually honoured.'},
+ {c:'Inclusion',code:'INC1',item:'Staff are given meaningful opportunities to participate in decisions that affect their work.'},
+ {c:'Inclusion',code:'INC2',item:'Different staff categories are treated with respect in this institution.'},
+ {c:'Inclusion',code:'INC3',item:'I feel that my voice matters in institutional processes.'},
+ {c:'Motivation',code:'MOT1',item:'I feel motivated to perform my duties well.'},
+ {c:'Motivation',code:'MOT2',item:'The work environment encourages me to give my best effort.'},
+ {c:'Motivation',code:'MOT3',item:'I remain committed to improving service delivery despite institutional constraints.'},
+ {c:'Satisfaction',code:'SAT1',item:'Overall, I am satisfied with my work in this institution.'},
+ {c:'Satisfaction',code:'SAT2',item:'My current role provides a reasonable sense of professional fulfilment.'},
+ {c:'Satisfaction',code:'SAT3',item:'I would recommend this institution as a good place to work.'},
+ {c:'Productivity',code:'PROD1',item:'I am able to complete my core duties effectively.'},
+ {c:'Productivity',code:'PROD2',item:'My work contributes meaningfully to institutional performance.'},
+ {c:'Productivity',code:'PROD3',item:'The institution enables staff to translate effort into results.'},
+ {c:'Moral Endurance',code:'END1',item:'I continue to serve effectively even when working conditions are difficult.'},
+ {c:'Moral Endurance',code:'END2',item:'I can sustain professional commitment during periods of institutional strain.'},
+ {c:'Moral Endurance',code:'END3',item:'I remain focused on public service even when recognition is limited.'},
+ {c:'Moral Fatigue',code:'FAT1',item:'Persistent institutional problems leave me emotionally exhausted.'},
+ {c:'Moral Fatigue',code:'FAT2',item:'I sometimes feel drained by having to keep performing under unfair conditions.'},
+ {c:'Moral Fatigue',code:'FAT3',item:'The pressure of unresolved workplace issues reduces my energy for work.'},
+ {c:'Workforce Sustainability',code:'WSI1',item:'This institution can sustain staff performance over time.'},
+ {c:'Workforce Sustainability',code:'WSI2',item:'Current workforce conditions support long-term institutional effectiveness.'},
+ {c:'Workforce Sustainability',code:'WSI3',item:'Without corrective action, staff morale may decline in this institution.'}
+];
+const sectors = {
+ 'Education':[
+  ['EDU1','Promotion and deployment decisions affecting teachers are handled transparently.'],['EDU2','School-level workload is manageable relative to available staff.'],['EDU3','RED and cluster supervision supports teacher motivation.'],['EDU4','Teacher recognition is fairly distributed across schools.'],['EDU5','EMIS-linked workforce data reflects realities in schools.'] ],
+ 'Health':[
+  ['HEA1','Facility staffing levels allow safe and effective service delivery.'],['HEA2','Health workers receive adequate recognition for high-pressure service.'],['HEA3','Workload pressure contributes to fatigue among health workers.'],['HEA4','Leadership communication supports trust within health facilities.'],['HEA5','Staff retention risk is increasing in my facility or unit.'] ],
+ 'Defence':[
+  ['DEF1','Career progression processes are perceived as fair within the service.'],['DEF2','Leadership communication strengthens trust and morale.'],['DEF3','Operational demands create measurable fatigue among personnel.'],['DEF4','Training and readiness support long-term personnel effectiveness.'],['DEF5','Recognition systems reinforce discipline, loyalty, and service commitment.'] ],
+ 'Interior':[
+  ['INT1','Personnel deployment and transfer decisions are perceived as fair.'],['INT2','Operational pressure creates fatigue among frontline personnel.'],['INT3','Leadership decisions strengthen trust within the service.'],['INT4','Recognition systems support morale and discipline.'],['INT5','Current staffing supports operational readiness.'] ],
+ 'Foreign Affairs':[
+  ['FOR1','Mission and headquarters workload is distributed fairly.'],['FOR2','Protocol and consular responsibilities are adequately supported.'],['FOR3','Staff serving in missions receive fair recognition for diplomatic service.'],['FOR4','Communication between headquarters and missions supports institutional trust.'],['FOR5','Diplomatic workload creates fatigue that may affect service quality.'] ],
+ 'Trade, Industry and Employment':[
+  ['TIE1','Staffing levels are adequate for labour, trade, and investment facilitation functions.'],['TIE2','Workload from business support and inspection duties is manageable.'],['TIE3','Recognition systems motivate staff involved in economic governance.'],['TIE4','Employment service delivery is supported by adequate institutional capacity.'],['TIE5','Trust in internal decision-making supports staff performance.'] ],
+ 'Youth and Sports':[
+  ['YSP1','Youth programme delivery is adequately staffed.'],['YSP2','Regional youth and sports officers receive fair institutional support.'],['YSP3','Programme implementation pressure affects staff well-being.'],['YSP4','Recognition systems motivate youth and sports development staff.'],['YSP5','Staff have sufficient resources to support youth engagement outcomes.'] ],
+ 'Agriculture and Natural Resources':[
+  ['AGR1','Extension workers receive adequate support for field duties.'],['AGR2','Field workload is manageable relative to staffing and logistics.'],['AGR3','Recognition of rural and field-based staff is fair.'],['AGR4','Trust in regional agricultural leadership supports staff motivation.'],['AGR5','Workforce capacity is adequate for seasonal service demands.'] ],
+ 'Infrastructure and Transport':[
+  ['INF1','Technical staff are adequately supported for project monitoring.'],['INF2','Field assignments are distributed fairly.'],['INF3','Work pressure from infrastructure delivery creates fatigue.'],['INF4','Recognition systems encourage technical and administrative performance.'],['INF5','Institutional coordination supports workforce productivity.'] ],
+ 'Local Government':[
+  ['LGA1','Council staff receive fair recognition for service delivery responsibilities.'],['LGA2','Workload is manageable across directorates and units.'],['LGA3','Trust in council leadership supports staff commitment.'],['LGA4','Field and administrative staff are included in relevant decisions.'],['LGA5','Current staffing supports sustainable local service delivery.'] ],
+ 'Higher Education':[
+  ['HED1','Promotion and appraisal processes are perceived as transparent.'],['HED2','Academic and administrative workloads are manageable.'],['HED3','Research, teaching, and service contributions are fairly recognized.'],['HED4','Trust in university leadership supports staff engagement.'],['HED5','Faculty and departmental conditions support long-term productivity.'] ],
+ 'Cross-Government Oversight':[
+  ['CGO1','Civil service-wide promotion systems are perceived as fair.'],['CGO2','Government has sufficient workforce intelligence for reform decisions.'],['CGO3','Institutional trust varies significantly across ministries.'],['CGO4','Workforce fatigue should be monitored as a public sector risk.'],['CGO5','Recognition and motivation should form part of national workforce reform metrics.'] ]
+};
+const ministries = Object.keys(sectors);
+function wsi(row){let rec=row.rec, tru=row.tru, inc=row.inc, mot=row.mot, sat=row.sat, prod=row.prod, end=row.end, fat=100-row.fat;return Math.round((rec*15+tru*15+inc*10+mot*12+sat*12+prod*16+end*10+fat*10)/100)}
+const demo = [
+ {min:'Education',rec:68,tru:64,inc:61,mot:70,sat:66,prod:72,end:79,fat:44},
+ {min:'Health',rec:48,tru:43,inc:52,mot:55,sat:49,prod:58,end:63,fat:74},
+ {min:'Defence',rec:74,tru:71,inc:62,mot:78,sat:70,prod:82,end:84,fat:41},
+ {min:'Interior',rec:58,tru:54,inc:49,mot:65,sat:57,prod:68,end:81,fat:68},
+ {min:'Foreign Affairs',rec:70,tru:67,inc:66,mot:72,sat:69,prod:75,end:76,fat:47},
+ {min:'Trade, Industry and Employment',rec:62,tru:59,inc:60,mot:64,sat:61,prod:67,end:69,fat:55},
+ {min:'Youth and Sports',rec:52,tru:49,inc:57,mot:63,sat:56,prod:60,end:72,fat:63},
+ {min:'Agriculture and Natural Resources',rec:57,tru:55,inc:53,mot:61,sat:58,prod:62,end:74,fat:59},
+ {min:'Infrastructure and Transport',rec:60,tru:58,inc:55,mot:64,sat:60,prod:66,end:71,fat:60},
+ {min:'Local Government',rec:50,tru:47,inc:51,mot:56,sat:52,prod:55,end:68,fat:69},
+ {min:'Higher Education',rec:63,tru:60,inc:58,mot:66,sat:62,prod:70,end:73,fat:57}
+];
+demo.forEach(d=>d.wsi=wsi(d));
+function status(score,row){ if(score>=80 && row.tru>=50 && row.rec>=50) return 'Healthy'; if(score<60 || row.tru<40 || row.rec<40 || row.fat>75) return 'Fragile'; return 'Watch';}
+function pill(s){return `<span class="pill ${s=='Healthy'?'good':s=='Watch'?'watch':'bad'}">${s}</span>`}
+function evaluate(row){let alerts=[]; if(row.rec<40) alerts.push(['Recognition Deficit','Recognition score below 40. Review recognition and feedback mechanisms.']); if(row.tru<40) alerts.push(['Institutional Trust Risk','Trust score below 40. Review transparency, leadership communication, and procedural fairness.']); if(row.fat>70 && row.end<50) alerts.push(['Burnout Risk','High fatigue and low endurance. Immediate staff well-being review required.']); if(row.prod<50 && row.sat<50) alerts.push(['Performance Risk','Low productivity and low satisfaction. Investigate work environment constraints.']); if(row.wsi<60) alerts.push(['Institutional Fragility','WSI below 60. Prioritize targeted diagnostic review.']); if(row.end>75 && row.rec<55) alerts.push(['Endurance Dependency Risk','Staff may be sustaining performance despite low recognition. Risk of silent burnout.']); return alerts; }
+const allPages=['National Dashboard','Survey Item Bank','Ministry Instruments','WIRE Mapping','Data Centre','Reports Centre','Administration'];
+const rolePermissions={
+ 'Cabinet / PSC':['National Dashboard','WIRE Mapping','Reports Centre','Administration'],
+ 'Minister':['National Dashboard','WIRE Mapping','Reports Centre'],
+ 'Permanent Secretary':['National Dashboard','Ministry Instruments','WIRE Mapping','Reports Centre'],
+ 'HR Director':['National Dashboard','Survey Item Bank','Ministry Instruments','WIRE Mapping','Data Centre','Reports Centre','Administration'],
+ 'Planning Director':['National Dashboard','WIRE Mapping','Data Centre','Reports Centre'],
+ 'Data Officer':['Survey Item Bank','Ministry Instruments','Data Centre','Reports Centre'],
+ 'Technical Review Team':allPages
+};
+let current='National Dashboard', selected='Education', currentUser=null, pages=allPages;
+function showLogin(){document.getElementById('loginScreen').classList.remove('hidden');document.getElementById('platform').classList.add('hidden');}
+function login(){const role=document.getElementById('loginRole').value; const u=document.getElementById('loginUser').value.trim(); const p=document.getElementById('loginPass').value.trim(); if(u!=='demo'||p!=='himps'){document.getElementById('loginError').textContent='Invalid demo credentials. Use username demo and password himps.';return;} currentUser={name:u,role:role}; pages=rolePermissions[role]||allPages; current=pages[0]; document.getElementById('loginScreen').classList.add('hidden'); document.getElementById('platform').classList.remove('hidden'); init();}
+function quickLogin(role){document.getElementById('loginRole').value=role;document.getElementById('loginUser').value='demo';document.getElementById('loginPass').value='himps';login();}
+function logout(){currentUser=null;showLogin();}
+function init(){document.getElementById('nav').innerHTML=`<div class="userbar"><div><b>${currentUser.role}</b><br><span class="small">Logged in as ${currentUser.name}</span></div><button class="btn secondary" onclick="logout()">Logout</button></div>`+allPages.map(p=>`<button class="${p==current?'active':''} ${pages.includes(p)?'':'restricted'}" onclick="${pages.includes(p)?`current='${p}';render()`:`alert('Access restricted for ${currentUser.role}')`}">${p}</button>`).join('')+`<hr><p class="small">Role-based demonstration access. Production deployment requires institutional authentication and audit trails.</p><p class="small">Demo records must be replaced with validated ministry datasets before operational adoption.</p>`; render();}
+function render(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.textContent==current)); const a=document.getElementById('app'); a.innerHTML=''; if(current=='National Dashboard') dashboard(a); if(current=='Survey Item Bank') itemBank(a); if(current=='Ministry Instruments') ministry(a); if(current=='WIRE Mapping') wire(a); if(current=='Data Centre') dataCentre(a); if(current=='Reports Centre') reports(a); if(current=='Administration') admin(a);}
+function dashboard(a){const nwsi=Math.round(demo.reduce((s,d)=>s+d.wsi,0)/demo.length); const fragile=demo.filter(d=>status(d.wsi,d)=='Fragile').length; a.innerHTML=`<div class="card"><h2>National Survey-Linked Workforce Intelligence Dashboard</h2><p class="small">All scores below are demonstration values generated to show how survey responses map into workforce intelligence indicators.</p><div class="grid"><div class="kpi"><span>NWSI</span><br><b>${nwsi}</b></div><div class="kpi"><span>Ministries</span><br><b>${demo.length}</b></div><div class="kpi"><span>Fragile alerts</span><br><b>${fragile}</b></div><div class="kpi"><span>Survey constructs</span><br><b>9</b></div></div></div><div class="card"><h3>Ministry comparison</h3><table><tr><th>Ministry</th><th>WSI</th><th>Status</th><th>WIRE alerts</th></tr>${demo.map(d=>`<tr><td>${d.min}</td><td>${d.wsi}</td><td>${pill(status(d.wsi,d))}</td><td>${evaluate(d).length}</td></tr>`).join('')}</table></div><div class="dangerNote"><b>Operational caution:</b> the current data are demonstration records and must be replaced with validated ministry datasets before operational adoption.</div>`;}
+
+function likertHeader(){return '<th>1<br><span class="small">Strongly disagree</span></th><th>2<br><span class="small">Disagree</span></th><th>3<br><span class="small">Neutral</span></th><th>4<br><span class="small">Agree</span></th><th>5<br><span class="small">Strongly agree</span></th>';}
+function likertCells(code){return [1,2,3,4,5].map(v=>`<td style="text-align:center"><input style="width:auto;margin:0" type="radio" name="${code}" value="${v}"></td>`).join('');}
+function itemRows(items){return items.map(i=>`<tr><td>${i.c}</td><td><code>${i.code}</code></td><td>${i.item}</td>${likertCells(i.code)}</tr>`).join('');}
+function sectorRows(min){return sectors[min].map(x=>`<tr><td>${min}</td><td><code>${x[0]}</code></td><td>${x[1]}</td>${likertCells(x[0])}</tr>`).join('');}
+
+function itemBank(a){a.innerHTML=`<div class="card"><h2>Core Public Sector Survey Item Bank</h2><p><b>Response scale used for every item:</b> ${scaleText}.</p><p class="small">The previous V5.1 mentioned Likert scaling but did not visibly operationalize it. This corrected edition now displays the full 1–5 response scale beside every survey item.</p><button class="btn" onclick="downloadCoreCSV()">Export core item bank CSV</button><button class="btn secondary" onclick="downloadFullCSV()">Export full item bank CSV</button></div><div class="card"><table><tr><th>Construct</th><th>Code</th><th>Survey item</th>${likertHeader()}</tr>${itemRows(coreItems)}</table></div>`;}
+function ministry(a){a.innerHTML=`<div class="card"><h2>Ministry-Specific Survey Instruments</h2><label>Select ministry / sector module</label><select onchange="selected=this.value;render()">${ministries.map(m=>`<option ${m==selected?'selected':''}>${m}</option>`).join('')}</select><p><b>Response scale:</b> ${scaleText}.</p><button class="btn" onclick="downloadMinistryCSV(selected)">Export selected ministry template</button><button class="btn secondary" onclick="downloadAllTemplates()">Export all ministry templates</button></div><div class="card"><h3>${selected} sector-specific Likert instrument</h3><table><tr><th>Sector</th><th>Code</th><th>Survey item</th>${likertHeader()}</tr>${sectorRows(selected)}</table></div><div class="card"><h3>Core items included with this ministry template</h3><p class="small">Each ministry template combines all ${coreItems.length} shared core items with ${sectors[selected].length} sector-specific items. The export template includes response columns coded 1–5 for field data collection and analysis.</p><table><tr><th>Construct</th><th>Code</th><th>Survey item</th>${likertHeader()}</tr>${itemRows(coreItems.slice(0,9))}</table><p class="small">Only the first nine core items are previewed here to keep the page readable; the exported template contains the full core item bank.</p></div>`;}
+function wire(a){a.innerHTML=`<div class="card"><h2>Workforce Intelligence Rules Engine (WIRE)</h2><p class="small">WIRE is transparent rules-based logic, not an AI Policy Advisor. Rules are explainable, auditable, and grounded in SRA, TEDT, RET, SMF, MET, MFT and RWEM.</p></div><div class="grid2"><div class="card"><h3>Rules</h3><div class="rule"><b>Recognition Risk:</b> IF Recognition &lt; 40 THEN Recognition Deficit Alert.</div><div class="rule"><b>Trust Risk:</b> IF Trust &lt; 40 THEN Institutional Trust Alert.</div><div class="rule"><b>Burnout Risk:</b> IF Fatigue &gt; 70 AND Endurance &lt; 50 THEN Burnout Risk Alert.</div><div class="rule"><b>Performance Risk:</b> IF Productivity &lt; 50 AND Satisfaction &lt; 50 THEN Performance Risk Alert.</div><div class="rule"><b>Fragility Risk:</b> IF WSI &lt; 60 THEN Institutional Fragility Alert.</div><div class="rule"><b>Endurance Dependency Risk:</b> IF Endurance &gt; 75 AND Recognition &lt; 55 THEN Endurance Dependency Risk.</div></div><div class="card"><h3>Live WIRE outputs from demonstration data</h3><table><tr><th>Ministry</th><th>Status</th><th>Alerts</th></tr>${demo.map(d=>`<tr><td>${d.min}</td><td>${pill(status(d.wsi,d))}</td><td>${evaluate(d).map(e=>e[0]).join('<br>')||'No critical rule violation'}</td></tr>`).join('')}</table></div></div>`;}
+function dataCentre(a){a.innerHTML=`<div class="card"><h2>Data Centre</h2><p>Import completed ministry survey data, export survey templates, and validate datasets before operational use.</p><div class="note"><b>Expected CSV fields:</b> ministry, unit, respondent_group, REC1...WSI3, sector_item_codes. Use 1–5 Likert responses.</div><input type="file" id="file" accept=".csv,.json" onchange="handleImport(event)"><button class="btn" onclick="document.getElementById('file').click()">Import completed survey CSV/JSON</button><button class="btn secondary" onclick="downloadFullCSV()">Download full survey template</button><button class="btn blue" onclick="downloadDemoData()">Export demonstration score data</button><div id="importResult" class="small"></div></div><div class="card"><h3>Validation logic to be applied</h3><ul><li>Missing ministry or unit identifier</li><li>Likert responses outside 1–5 range</li><li>Duplicate respondent IDs where IDs are used</li><li>Missing core construct items</li><li>Insufficient respondent threshold for reporting</li></ul></div>`;}
+function reports(a){a.innerHTML=`<div class="card"><h2>Reports Centre</h2><p>Generate survey-informed workforce intelligence outputs after validated data import.</p><button class="btn" onclick="downloadReport()">Download executive report summary</button></div><div class="grid3"><div class="card"><h3>National Report</h3><p>Cross-ministry sustainability and risk summary.</p></div><div class="card"><h3>Ministry Report</h3><p>Sector-level diagnostic profile using core and ministry-specific items.</p></div><div class="card"><h3>WIRE Report</h3><p>Rules triggered, reasons, and recommended administrative actions.</p></div></div>`;}
+function admin(a){a.innerHTML=`<div class="card"><h2>Administration and Governance</h2><table><tr><th>Role</th><th>Permissions</th></tr><tr><td>Cabinet / PSC</td><td>National dashboard, ministry comparison, strategic reports</td></tr><tr><td>Permanent Secretary</td><td>Ministry dashboard, directorate/unit summaries, WIRE alerts</td></tr><tr><td>HR Director</td><td>Survey administration, diagnostics, reports, trend monitoring</td></tr><tr><td>Planning Director</td><td>Strategic indicators, benchmarking, export reports</td></tr><tr><td>Data Officer</td><td>Import/export, validation, templates, audit records</td></tr></table></div><div class="dangerNote"><b>Ethical safeguard:</b> HiMPS V5.1 must report aggregate results only. Individual staff surveillance is outside the platform design. Minimum respondent thresholds should be applied before unit-level reporting.</div>`;}
+function rowsFor(min){let rows=[['ministry','section','construct','code','item','scale_1','scale_2','scale_3','scale_4','scale_5','response_value_1_to_5']]; coreItems.forEach(i=>rows.push([min,'Core',i.c,i.code,i.item,'Strongly Disagree','Disagree','Neutral','Agree','Strongly Agree',''])); sectors[min].forEach(x=>rows.push([min,'Sector-specific',min,x[0],x[1],'Strongly Disagree','Disagree','Neutral','Agree','Strongly Agree',''])); return rows;}
+function csv(rows){return rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n')}
+function dl(name,content,type='text/csv'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();}
+function downloadCoreCSV(){dl('HiMPS_V5_1_Core_Item_Bank_Likert.csv',csv([['construct','code','item','scale_1','scale_2','scale_3','scale_4','scale_5','response_value_1_to_5'],...coreItems.map(i=>[i.c,i.code,i.item,'Strongly Disagree','Disagree','Neutral','Agree','Strongly Agree',''])]));}
+function downloadMinistryCSV(m){dl('HiMPS_V5_1_'+m.replaceAll(' ','_')+'_Survey_Template.csv',csv(rowsFor(m)));}
+function downloadFullCSV(){let rows=[['ministry','section','construct','code','item','scale']]; ministries.forEach(m=>{rows=rows.concat(rowsFor(m).slice(1));}); dl('HiMPS_V5_1_Full_Survey_Item_Bank.csv',csv(rows));}
+function downloadAllTemplates(){downloadFullCSV();}
+function downloadDemoData(){dl('HiMPS_V5_1_Demonstration_Scores.csv',csv([['ministry','recognition','trust','inclusion','motivation','satisfaction','productivity','endurance','fatigue_raw','wsi','status'],...demo.map(d=>[d.min,d.rec,d.tru,d.inc,d.mot,d.sat,d.prod,d.end,d.fat,d.wsi,status(d.wsi,d)])]));}
+function downloadReport(){let text='HiMPS V5.1 Executive Summary\n\nThis Survey Instrument Edition embeds a whole-of-government item bank, ministry-specific templates, WIRE mapping, and import/export functions. Current data are demonstration records and must be replaced with validated ministry datasets before operational adoption.'; dl('HiMPS_V5_1_Executive_Report.txt',text,'text/plain');}
+function handleImport(e){const f=e.target.files[0]; if(!f)return; document.getElementById('importResult').innerHTML='Imported file: '+f.name+' | Validation preview only in prototype edition. Operational adoption requires verified ministry datasets.';}
+showLogin();
+</script>
+<div class="footer">HiMPS V5.1 Survey Instrument Edition | Demonstration prototype | Replace demonstration data with validated ministry datasets before operational adoption.</div>
+</body>
+</html>
